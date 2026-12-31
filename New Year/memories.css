@@ -1,0 +1,285 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #fff8f5;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    color: #683b46;
+}
+
+/* Background */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.background-hearts span {
+    position: absolute;
+    color: rgba(190, 90, 120, 0.15);
+    animation: float 9s ease-in-out infinite;
+}
+
+.background-hearts span:nth-child(1) {
+    top: 10%;
+    left: 8%;
+    font-size: 35px;
+}
+
+.background-hearts span:nth-child(2) {
+    top: 25%;
+    right: 12%;
+    font-size: 28px;
+    animation-delay: 2s;
+}
+
+.background-hearts span:nth-child(3) {
+    top: 55%;
+    left: 15%;
+    font-size: 42px;
+    animation-delay: 1s;
+}
+
+.background-hearts span:nth-child(4) {
+    top: 75%;
+    right: 10%;
+    font-size: 32px;
+    animation-delay: 3s;
+}
+
+.background-hearts span:nth-child(5) {
+    top: 90%;
+    left: 35%;
+    font-size: 30px;
+    animation-delay: 2s;
+}
+
+.background-hearts span:nth-child(6) {
+    top: 45%;
+    right: 35%;
+    font-size: 25px;
+    animation-delay: 4s;
+}
+
+.background-hearts span:nth-child(7) {
+    top: 15%;
+    right: 45%;
+    font-size: 30px;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(12deg);
+    }
+}
+
+
+/* Main Container */
+
+.memories-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 90px 30px;
+}
+
+
+/* Header */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 85px;
+}
+
+.subtitle {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #b77989;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: normal;
+    font-style: italic;
+    color: #9c405c;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 16px;
+    color: #98727a;
+    letter-spacing: 0.5px;
+}
+
+.heart-divider {
+    margin-top: 28px;
+    color: #cb8295;
+    font-size: 24px;
+    letter-spacing: 10px;
+}
+
+
+/* Gallery */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 65px 45px;
+    align-items: center;
+    justify-items: center;
+}
+
+
+/* Polaroid */
+
+.polaroid {
+    width: 100%;
+    max-width: 270px;
+    padding: 12px 12px 20px;
+
+    background: #fffdfb;
+
+    box-shadow: 0 8px 25px rgba(100, 45, 60, 0.13);
+
+    opacity: 0;
+
+    transform:
+        translateY(30px)
+        rotate(var(--rotation));
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.5s ease;
+
+    transition-delay: var(--delay);
+}
+
+.polaroid.visible {
+    opacity: 1;
+    transform: rotate(var(--rotation));
+}
+
+.polaroid:hover {
+    transform: translateY(-10px) rotate(0deg);
+    box-shadow: 0 15px 35px rgba(100, 45, 60, 0.2);
+    z-index: 2;
+}
+
+
+/* Photo */
+
+.photo-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f3e6e5;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-caption {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    color: #81545f;
+    margin-top: 16px;
+    font-style: italic;
+}
+
+
+/* Footer */
+
+.page-footer {
+    text-align: center;
+    margin-top: 120px;
+    padding-bottom: 30px;
+}
+
+.page-footer h2 {
+    font-size: 27px;
+    font-style: italic;
+    font-weight: normal;
+    color: #9c405c;
+    margin: 20px 0;
+}
+
+.page-footer p {
+    font-size: 15px;
+    color: #98727a;
+}
+
+.footer-heart {
+    margin-top: 30px;
+    font-size: 35px;
+    color: #c66c86;
+}
+
+
+/* Responsive */
+
+@media (max-width: 750px) {
+
+    .memories-container {
+        padding: 65px 20px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 20px;
+    }
+
+    .polaroid {
+        max-width: 230px;
+    }
+
+    .page-header {
+        margin-bottom: 60px;
+    }
+
+    .page-footer {
+        margin-top: 80px;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .photo-gallery {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .polaroid {
+        max-width: 270px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+}
